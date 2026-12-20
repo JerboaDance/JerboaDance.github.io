@@ -136,6 +136,15 @@ test.each([
   }
 });
 
+test('renders the supplied Muse header artwork', () => {
+  const image = document.createElement('img');
+  populateHeaderImage(image, shows.muse);
+
+  expect(image.src).toBe('/assets/shows/muse/muse.jpg');
+  expect(image.alt).toBe('Header image for Muse');
+  expect(image.hidden).not.toBe(true);
+});
+
 test('renders Muse with the known MC, guest, choreographer, and company', () => {
   const performance = shows.muse.performances[0];
   const castList = document.createElement('ul');
@@ -205,6 +214,56 @@ test('shows a coming-soon message without attempting to load checkout when ticke
   expect(widget.innerText).toBe('Ticket link coming soon!');
   expect(widget.hidden).not.toBe(true);
   expect(widget.children).toHaveLength(0);
+  expect(widget.innerHTML).toBe('');
+});
+
+test.each([false, true])('initializes Muse checkout with the Eventbrite script already loaded: %s', (scriptLoaded) => {
+  const previousDocument = globalThis.document;
+  const previousWindow = globalThis.window;
+  const createWidget = import.meta.jest.fn();
+  const append = import.meta.jest.fn();
+  const now = import.meta.jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-19T12:00:00-08:00'));
+  globalThis.document = {
+    ...previousDocument,
+    querySelector: () => (scriptLoaded ? {} : null),
+    head: { append },
+  };
+  globalThis.window = { EBWidgets: { createWidget } };
+
+  try {
+    const { currentShow, currentPerformance } = findCurrentShow(shows);
+    const widget = document.createElement('div');
+    expect(currentShow).toBe(shows.muse);
+
+    populateEventbriteWidget(widget, currentPerformance.eventbriteId);
+
+    expect(widget.innerHTML).toContain('<a href="https://www.eventbrite.com/e/2007047340624">Buy tickets on Eventbrite</a>');
+    expect(widget.innerHTML).toContain('<div id="eventbrite-widget-container-2007047340624"></div>');
+    if (scriptLoaded) {
+      expect(append).not.toHaveBeenCalled();
+    } else {
+      expect(createWidget).not.toHaveBeenCalled();
+      expect(append).toHaveBeenCalledTimes(1);
+      const [script] = append.mock.calls[0];
+      expect(script.src).toBe('https://www.eventbrite.com/static/widgets/eb_widgets.js');
+      script.onload();
+    }
+    expect(createWidget).toHaveBeenCalledTimes(1);
+    expect(createWidget).toHaveBeenCalledWith({
+      widgetType: 'checkout',
+      eventId: '2007047340624',
+      iframeContainerId: 'eventbrite-widget-container-2007047340624',
+      iframeContainerHeight: 625,
+    });
+  } finally {
+    globalThis.document = previousDocument;
+    if (previousWindow === undefined) {
+      delete globalThis.window;
+    } else {
+      globalThis.window = previousWindow;
+    }
+    now.mockRestore();
+  }
 });
 
 test('keeps the June URL when dates are filled in and the performance becomes eligible', () => {
