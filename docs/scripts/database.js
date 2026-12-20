@@ -832,6 +832,9 @@ const shows = {
     id: 'muse',
     name: 'Muse',
     description: 'Save the dates for Muse at Yaw Theater in Seattle. Featuring Brenna Duffitt as MC and Emma Curtiss on Cyr wheel.',
+    headerImage: {
+      filename: 'muse.jpg',
+    },
     performances: [
       {
         dates: 'February 5, 6, 7, 12, and 13, 2027',

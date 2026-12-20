@@ -136,6 +136,15 @@ test.each([
   }
 });
 
+test('renders the supplied Muse header artwork', () => {
+  const image = document.createElement('img');
+  populateHeaderImage(image, shows.muse);
+
+  expect(image.src).toBe('/assets/shows/muse/muse.jpg');
+  expect(image.alt).toBe('Header image for Muse');
+  expect(image.hidden).not.toBe(true);
+});
+
 test('renders Muse with the known MC, guest, choreographer, and company', () => {
   const performance = shows.muse.performances[0];
   const castList = document.createElement('ul');
