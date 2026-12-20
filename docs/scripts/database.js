@@ -846,6 +846,7 @@ const shows = {
         // Expire after the final announced day without assuming a running time.
         endDate: new Date('2027-02-14T00:00:00-08:00'),
         venue: venues.yawtheater,
+        eventbriteId: '2007047340624',
         emcee: highlights.brennaduffitt,
         highlights: [
           highlights.jaimewaliczek,

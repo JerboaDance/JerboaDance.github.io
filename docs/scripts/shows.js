@@ -30,7 +30,8 @@ function populateEventbriteWidget(eventbriteElement, eventbriteId) {
   if (eventbriteId) {
     // Create container div with unique ID
     const containerId = `eventbrite-widget-container-${eventbriteId}`;
-    eventbriteElement.innerHTML = `<div id="${containerId}"></div>`;
+    const ticketUrl = `https://www.eventbrite.com/e/${encodeURIComponent(eventbriteId)}`;
+    eventbriteElement.innerHTML = `<p><a href="${ticketUrl}">Buy tickets on Eventbrite</a></p><div id="${containerId}"></div>`;
 
     // Load Eventbrite widget script if not already loaded
     if (!document.querySelector('script[src*="eb_widgets.js"]')) {
