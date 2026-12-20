@@ -831,7 +831,12 @@ const shows = {
   muse: {
     id: 'muse',
     name: 'Muse',
-    description: 'Save the dates for Muse at Yaw Theater in Seattle. Featuring Brenna Duffitt as MC and Emma Curtiss on Cyr wheel.',
+    description: `Jerboa Dance presents <i>Muse</i> - an original performance exploring humanity through the shared experience of movement. Escape the everyday and enter an imaginative world that moves from the mundane to the beautiful with absurdity, humor, and joy.
+    <p>
+    Guided by our charismatic host, Brenna Duffitt, the Jerboa company brings its signature graceful, athletic style to Yaw Theater in Seattle. Choreographed by Jaime Waliczek and featuring guest performer Emma Curtiss on Cyr wheel, <i>Muse</i> invites you to take a break from the heaviness of the world and let yourself be entertained.
+    <p>
+    Tickets are cheaper presale, so buy early. If you would like to attend but ticket cost is a barrier, please email <a href="mailto:info@jerboadance.com">info@jerboadance.com</a>. Jerboa Dance wants to keep the arts accessible to everyone.`,
+    shortDescription: 'Jerboa Dance presents "Muse" - an original performance exploring humanity through movement, with absurdity, humor, and joy.',
     headerImage: {
       filename: 'muse.jpg',
     },
